@@ -6,7 +6,7 @@ export function createCatalogPages({view, getPrefs, getOpeningError, dino, $}) {
     const prefs = getPrefs();
     const openingError = getOpeningError();
   view(`<section class="hero"><div><p class="eyebrow">Jogos educativos acessíveis</p>
-    <h1>Além de um Clique</h1><p>Uma aventura de palavras e números. Escolha por onde quer começar!</p>
+    <h1>Missão Inclusiva</h1><p>Uma aventura de palavras e números. Escolha por onde quer começar!</p>
     <button class="primary" data-settings>⚙️ Ajustar meu jeito de aprender</button></div>
     <img src="${dino}" alt="" ${prefs.mascot ? '' : 'hidden'}></section>
     <p id="opening-error" class="status section" role="status" hidden></p>

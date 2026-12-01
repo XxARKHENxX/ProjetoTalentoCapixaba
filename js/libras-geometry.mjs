@@ -17,13 +17,27 @@ export function extractFeatures(l) {
     const mcp=[5,9,13,17][i], pip=[6,10,14,18][i];
     return sum+Math.max(0,Math.min(1,1-dist(l[tip],l[mcp])/Math.max(dist(l[pip],l[mcp])*1.8,1e-4)));
   },0)/4;
-  // Cruzamento aproximado em coordenadas normalizadas: sinal da posição relativa das pontas.
-  const cross=((l[8].x-l[12].x)*(l[5].x-l[9].x))<0;
-  return {extension,spread:dist(l[8],l[20])/palm,thumbIndex:dist(l[4],l[8])/palm,indexMiddle:dist(l[8],l[12])/palm,tipCluster,curl,cross};
+  // Compare na direção que une as bases dos dedos, inclusive com a mão espelhada.
+  const axis = {x: l[5].x - l[9].x, y: l[5].y - l[9].y};
+  const axisLength = Math.max(Math.hypot(axis.x, axis.y), 1e-4);
+  const fingerOrder = ((l[8].x - l[12].x) * axis.x
+    + (l[8].y - l[12].y) * axis.y) / axisLength / palm;
+  const indexUp = (l[5].y - l[8].y) / Math.max(dist(l[5], l[8]), 1e-4);
+  return {
+    extension, spread: dist(l[8], l[20]) / palm, thumbIndex: dist(l[4], l[8]) / palm,
+    thumbMiddle: dist(l[4], l[12]) / palm, indexMiddle: dist(l[8], l[12]) / palm,
+    tipCluster, curl, fingerOrder, indexUp, cross: fingerOrder < 0
+  };
 }
 export function rankLetters(features,config) {
   if (!features || !config?.letters) return [];
-  return config.letters.map(rule=>{
+  const eligible = config.letters.filter(rule =>
+    Object.entries(rule.required ?? {}).every(([feature, [min, max]]) => {
+      const value = features[feature];
+      return Number.isFinite(value) && (min === null || value >= min) && (max === null || value <= max);
+    })
+  );
+  return eligible.map(rule=>{
     const fingerSimilarity=rule.fingers.reduce((sum,expected,i)=>sum+(expected?features.extension[i]:1-features.extension[i]),0)/5;
     const requirements=[['minSpread','spread'],['minThumbIndex','thumbIndex'],['minIndexMiddle','indexMiddle'],['minTipCluster','tipCluster'],['minCurl','curl']];
     const maxima=[['maxSpread','spread'],['maxThumbIndex','thumbIndex'],['maxIndexMiddle','indexMiddle'],['maxTipCluster','tipCluster'],['maxCurl','curl']];

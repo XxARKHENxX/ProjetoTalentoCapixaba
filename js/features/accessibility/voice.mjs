@@ -1,5 +1,5 @@
 /**
- * Módulo de Reconhecimento de Voz para o Além de um Clique
+ * Módulo de Reconhecimento de Voz para o Missão Inclusiva
  */
 
 const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;

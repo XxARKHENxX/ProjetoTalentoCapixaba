@@ -1,5 +1,5 @@
 {
-  "version": "0.3-alfabeto-experimental",
+  "version": "0.4-alfabeto-experimental",
   "description": "26 letras cadastradas: 24 regras estáticas aproximadas e J/Z por trajetória. NÃO validado para ensino ou avaliação de Libras; porcentagem é similaridade, não probabilidade.",
   "threshold": 0.88,
   "minimumMargin": 0.1,
@@ -33,7 +33,17 @@
         0,
         0,
         0
-      ]
+      ],
+      "required": {
+        "indexUp": [
+          0.35,
+          null
+        ],
+        "thumbMiddle": [
+          null,
+          0.35
+        ]
+      }
     },
     {
       "letter": "I",
@@ -54,7 +64,13 @@
         0,
         0
       ],
-      "minThumbIndex": 0.7
+      "minThumbIndex": 0.7,
+      "required": {
+        "indexUp": [
+          0.35,
+          null
+        ]
+      }
     },
     {
       "letter": "V",
@@ -65,7 +81,20 @@
         0,
         0
       ],
-      "minIndexMiddle": 0.42
+      "required": {
+        "indexUp": [
+          0.35,
+          null
+        ],
+        "indexMiddle": [
+          0.46,
+          null
+        ],
+        "fingerOrder": [
+          0,
+          null
+        ]
+      }
     },
     {
       "letter": "Y",
@@ -147,7 +176,20 @@
         0,
         0
       ],
-      "maxIndexMiddle": 0.42
+      "required": {
+        "indexUp": [
+          0.35,
+          null
+        ],
+        "indexMiddle": [
+          null,
+          0.38
+        ],
+        "fingerOrder": [
+          0,
+          null
+        ]
+      }
     },
     {
       "letter": "W",
@@ -169,8 +211,20 @@
         0,
         0
       ],
-      "maxIndexMiddle": 0.65,
-      "crossed": true
+      "required": {
+        "indexUp": [
+          0.35,
+          null
+        ],
+        "indexMiddle": [
+          null,
+          0.65
+        ],
+        "fingerOrder": [
+          null,
+          -0.1
+        ]
+      }
     },
     {
       "letter": "G",
@@ -181,9 +235,17 @@
         0,
         0
       ],
-      "minIndexMiddle": 0.65,
-      "minThumbIndex": 0.38,
-      "experimental": true
+      "experimental": true,
+      "required": {
+        "indexUp": [
+          0.35,
+          null
+        ],
+        "thumbMiddle": [
+          0.45,
+          null
+        ]
+      }
     },
     {
       "letter": "H",
@@ -196,7 +258,13 @@
       ],
       "maxIndexMiddle": 0.58,
       "minThumbIndex": 0.65,
-      "experimental": true
+      "experimental": true,
+      "required": {
+        "indexUp": [
+          -0.3,
+          0.3
+        ]
+      }
     },
     {
       "letter": "K",
@@ -207,9 +275,13 @@
         0,
         0
       ],
-      "minIndexMiddle": 0.38,
-      "minThumbIndex": 0.48,
-      "experimental": true
+      "experimental": true,
+      "required": {
+        "indexUp": [
+          0.35,
+          null
+        ]
+      }
     },
     {
       "letter": "M",
@@ -246,9 +318,13 @@
         0,
         0
       ],
-      "maxIndexMiddle": 1.05,
-      "minThumbIndex": 0.4,
-      "experimental": true
+      "experimental": true,
+      "required": {
+        "indexUp": [
+          null,
+          -0.35
+        ]
+      }
     },
     {
       "letter": "Q",
@@ -259,9 +335,14 @@
         0,
         0
       ],
-      "maxThumbIndex": 1.1,
-      "minIndexMiddle": 0.35,
-      "experimental": true
+      "maxThumbIndex": 0.7,
+      "experimental": true,
+      "required": {
+        "indexUp": [
+          null,
+          -0.35
+        ]
+      }
     },
     {
       "letter": "T",

@@ -1,10 +1,10 @@
-# Protótipo geométrico de letras — Além de um Clique
+# Protótipo geométrico de letras — Missão Inclusiva
 
 ## O que é
-Esta versão mantém a câmera e o MediaPipe originais e acrescenta um comparador geométrico por similaridade, configurado em `js/libras-rules.json`. **Não é um modelo treinado, nem reconhecimento de Libras validado.** As sete letras (A, B, D, I, L, V, Y) são hipóteses iniciais para testar a viabilidade. Letras dinâmicas não estão implementadas.
+O protótipo usa a câmera e o MediaPipe para estimar letras do alfabeto manual de Libras. O arquivo [libras-rules.json](js/features/accessibility/libras-rules.json) contém 24 regras estáticas aproximadas. J e Z usam heurísticas de trajetória.
 
 ## Como funciona
-Os 21 landmarks são convertidos em cinco estimativas contínuas de extensão dos dedos e três distâncias normalizadas. Cada regra do JSON produz uma pontuação de similaridade entre 0 e 1. A letra só é candidata quando a maior pontuação atinge 0,88 **e** supera a segunda por pelo menos 0,10. Depois, permanece o mecanismo existente de confirmação por 1,5 segundo e bloqueio de repetição.
+Os 21 pontos da mão geram medidas de extensão, distância, curvatura, orientação do indicador e posição relativa das pontas do indicador e do médio. As faixas obrigatórias de algumas regras ajudam a separar D de G, L de Q, K de P e U de V e R. Entre as regras elegíveis, a maior pontuação precisa atingir 0,88 e superar a segunda por pelo menos 0,10. A confirmação continua em 1,5 segundo.
 
 **A pontuação não é probabilidade de acerto.** As regras são aproximações e podem errar especialmente em gestos semelhantes, diferentes ângulos e mãos. Não usar para avaliar alunos ou ensinar sinais como se estivessem validados.
 

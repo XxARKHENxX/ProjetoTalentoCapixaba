@@ -1,4 +1,4 @@
-# Além de um Clique — versão modular
+# Missão Inclusiva — versão modular
 
 Esta versão reorganiza o projeto anterior sem introduzir framework, backend ou banco de dados.
 

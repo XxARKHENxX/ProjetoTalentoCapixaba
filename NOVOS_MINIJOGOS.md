@@ -1,4 +1,4 @@
-# Novos minijogos — Além de um Clique
+# Novos minijogos — Missão Inclusiva
 
 ## Português
 - **Caça à Letra**: descobrir a letra inicial de palavras acompanhadas por emoji (48 questões).

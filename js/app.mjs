@@ -476,7 +476,7 @@ async function showQR() {
     const card = document.createElement('section');
     card.id = 'qr-card';
     card.className = 'qr';
-    card.innerHTML = '<h3>Além de um Clique</h3><p>Escaneie para abrir este perfil.</p>' +
+    card.innerHTML = '<h3>Missão Inclusiva</h3><p>Escaneie para abrir este perfil.</p>' +
       qr.createSvgTag({cellSize: 5, margin: 20, scalable: true, title: 'QR Code do link do perfil'}) +
       '<p>Código <strong>' + encode(prefs) + '</strong></p><p class="qr-url"></p>';
     card.querySelector('.qr-url').textContent = url;

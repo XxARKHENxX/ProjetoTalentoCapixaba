@@ -1,4 +1,4 @@
-# Além de um Clique
+# Missão Inclusiva
 
 Hub de jogos educativos para estudantes do Ensino Fundamental I atendidos pelo AEE. O catálogo inicial tem Digitação de palavras, Identificação de palavras, Adição e Subtração. Os quatro jogos usam o mesmo motor de partida e as mesmas preferências de acessibilidade.
 

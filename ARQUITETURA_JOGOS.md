@@ -1,4 +1,4 @@
-# Arquitetura de jogos — Além de um Clique
+# Arquitetura de jogos — Missão Inclusiva
 
 Cada jogo possui um arquivo próprio em `js/games/portugues/` ou `js/games/matematica/`.
 

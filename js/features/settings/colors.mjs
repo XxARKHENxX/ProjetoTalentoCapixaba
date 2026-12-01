@@ -7,7 +7,7 @@ const previews = [
 
 export function startColorCheck(container, onApply) {
   container.innerHTML = '<h3 tabindex="-1">Qual imagem fica mais clara para você?</h3><div class="palette-grid"></div>';
-  const grid = container.querySelector('../../.palette-grid');
+  const grid = container.querySelector('.palette-grid');
   for (const [palette, theme, label, sky, mountain, sun, outline] of previews) {
     const button = document.createElement('button');
     button.type = 'button';
